@@ -1,0 +1,7 @@
+{{- /* The name is the way home on every page but the first. */ -}}
+<nav aria-label="Main">
+{{ if not .IsHome }}<a class="home" href="/" data-p="adityamerchant.dev">{{ site.Title }}</a>{{ end }}
+{{ if ne .RelPermalink "/work/" }}<a href="/work/" data-p="adityamerchant.dev/work">All {{ (partialCached "counts.html" .).changes }} changes</a>{{ end }}
+<a href="{{ site.Params.github }}" data-p="{{ partial "short.html" site.Params.github }}">GitHub</a>
+<a href="{{ site.Params.linkedin }}" data-p="{{ partial "short.html" site.Params.linkedin }}">LinkedIn</a>
+</nav>
