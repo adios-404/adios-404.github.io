@@ -22,16 +22,17 @@
 <div class="g">
 <div>{{ $l.text | $.Page.RenderString (dict "display" "block") }}
 {{ with $l.more }}<p class="more"><a href="/{{ index . 1 }}/" data-p="adityamerchant.dev/{{ index . 1 }}">{{ index . 0 }}</a></p>{{ end }}</div>
-{{ with $l.rows }}<div><table aria-labelledby="h{{ $k }}">{{ range . }}<tr><th scope="row">{{ index . 0 }}</th><td class="n">{{ index . 1 }}</td></tr>{{ end }}</table>{{ with $l.note }}<div class="cond">{{ . | $.Page.RenderString (dict "display" "block") }}</div>{{ end }}</div>{{ end }}
+{{ with $l.rows }}<div><table>{{ with $l.measured }}<caption>{{ . }}</caption>{{ else }}<caption class="only-read">{{ $l.title }}</caption>{{ end }}{{ range . }}<tr><th scope="row">{{ index . 0 }}</th><td class="n">{{ index . 1 }}</td></tr>{{ end }}</table>{{ with $l.note }}<div class="cond">{{ . | $.Page.RenderString (dict "display" "block") }}</div>{{ end }}</div>{{ end }}
 {{ with $l.picture }}<figure><div class="shot" tabindex="0" role="group" aria-label="Screenshot, scrolls sideways on small screens"><img src="/tmux.webp" width="1100" height="641" loading="lazy" decoding="async" alt="tmux on Windows: one window split into cmd.exe on the left, PowerShell top right and bash bottom right"></div><figcaption>{{ . }}</figcaption></figure>{{ end }}
 </div>
+{{ partial "refs.html" (slice ($l.text | $.Page.RenderString (dict "display" "block")) $l.more ($l.note | default "" | $.Page.RenderString (dict "display" "block"))) }}
 </section>
 {{ end }}
 <section class="top" id="all">{{ partial "edge.html" 12 }}
 <h2>Everything accepted so far</h2>
 <p>{{ $n.changes }} changes in {{ $n.projects }} projects, counted on {{ hugo.Data.site.as_of | time.Format "2 Jan 2006" }}. {{ index $words $n.released }} of the projects have released at least one of them.</p>
 <p>Accepted means that the people who run a project checked the change and made it part of the project.</p>
-<p class="more"><a href="/work/" data-p="adityamerchant.dev/work">See all {{ $n.changes }} changes, each with its proof</a></p>
+<p class="more"><a href="/work/" data-p="adityamerchant.dev/work">See all {{ $n.changes }}, each with its proof</a></p>
 {{ partial "end.html" . }}
 </section>
 </main>

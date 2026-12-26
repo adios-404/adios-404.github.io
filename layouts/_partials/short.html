@@ -1,4 +1,3 @@
-{{- /* A link's address as it is printed on paper: no https, no search, no anchor, short commit numbers. */ -}}
-{{- $s := . | replaceRE `^https?://(www\.)?` "" | replaceRE `[?#].*$` "" | replaceRE `/$` "" | replaceRE `([0-9a-f]{10})[0-9a-f]{30}` "$1" -}}
-{{- if hasPrefix $s "/" }}{{ $s = printf "adityamerchant.dev%s" $s }}{{ end -}}
+{{- /* A link's address as it is printed on paper: no https, short commit numbers. */ -}}
+{{- $s := . | replaceRE `^https?://(www\.)?` "" | replaceRE `/$` "" | replaceRE `([0-9a-f]{10})[0-9a-f]{30}` "$1" -}}
 {{- return $s -}}

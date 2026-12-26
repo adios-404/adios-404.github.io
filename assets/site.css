@@ -15,7 +15,7 @@
 @media(prefers-color-scheme:dark){
 :root{--sky:#16394a;--ink:#e2f3f6}
 .l1{--c:#1f5239;--t:#f3faf6}
-.l2{--c:#d1951b;--t:#1c1200}
+.l2{--c:#c08718;--t:#1c1200}
 .l3{--c:#c8623f;--t:#1a0600}
 .l4{--c:#5f1530;--t:#fdf3f6}
 .l5{--c:#0f5068;--t:#f0f9fc}
@@ -25,7 +25,7 @@
 /* everywhere */
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--sky);color:var(--ink);font:430 clamp(17px,1.3vw,19.5px)/1.55 Archivo,Archivof,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--sky);color:var(--ink);font:430 clamp(17px,1.3vw,19.5px)/1.55 Archivo,Archivof,sans-serif}
 a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1.5px}
 a:hover{text-decoration-thickness:3px}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
@@ -51,14 +51,12 @@ svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(12p
 .b b{font-family:var(--h);font-weight:800;font-size:clamp(20px,2.35vw,36px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
 .b.big b{font-size:clamp(23px,3.1vw,50px);letter-spacing:-.03em}
 .b span{flex:none;text-align:right;line-height:1.3;font-size:clamp(15.5px,1.2vw,18px);font-weight:520}
-.b u{text-decoration:none}.b i{font-style:normal;display:block}
+.b u{text-decoration-thickness:1.5px;text-underline-offset:.18em}.b i{font-style:normal;display:block}
 .b:hover b{text-decoration:underline;text-decoration-thickness:3px}
 .b:focus-visible{outline-offset:-7px;z-index:1}
 @media(max-width:759px){
 .b{flex-direction:column;align-items:start;justify-content:center;padding-block:7px 15px}
 .b span{flex:initial;text-align:left}.b i{display:inline}
-/* a phone has no pointer to show that a layer is a link, so the project name says it */
-.b u{text-decoration:underline 1.5px;text-underline-offset:.18em}
 .sky{padding-top:6px}.home{flex-basis:100%}
 }
 
@@ -75,6 +73,9 @@ img{width:100%;height:auto;display:block;border-radius:8px;outline:1px solid #ff
 @media(max-width:759px){.shot{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}.shot img{width:620px;max-width:none}}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 td,th{padding:.42em 0;text-align:left;font-weight:430;vertical-align:baseline;border-top:2px solid color-mix(in srgb,currentColor 30%,transparent);line-height:1.25}
+caption{text-align:left;font-size:.9em;line-height:1.35;padding-bottom:.7em;text-wrap:pretty}
+.only-read{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.refs{display:none}
 .n{text-align:right;font-weight:800;font-size:clamp(32px,4.3vw,64px);letter-spacing:-.035em;white-space:nowrap;line-height:1;padding-left:14px}
 .cond{font-size:.9em;line-height:1.45;margin-top:1em}
 
@@ -120,7 +121,7 @@ pre{font:inherit;margin:1.2em 0;padding:.9em 1.1em;border:2px solid color-mix(in
 
 /* on paper: white, no index, link addresses in full; the home page fits on two A4 pages */
 @media print{
-@page{size:A4;margin:13mm 15mm}
+@page{size:A4;margin:11mm 15mm 13mm;@bottom-left{content:"Aditya Merchant, adityamerchant.dev";font:8pt sans-serif}@bottom-right{content:counter(page) " / " counter(pages);font:8pt sans-serif}}
 :root{--pad:0px;color-scheme:light}
 body,.layer,.top,.sky{background:none;color:#000}
 body{font-size:9.6pt;line-height:1.42}
@@ -133,17 +134,22 @@ figure{max-width:62mm}.shot{overflow:visible;margin:0;padding:0}.shot img{width:
 .story h1{font-size:23pt;max-width:none}
 .who{font-size:11.5pt;margin-bottom:1em}
 a[data-p]::after{content:" (" attr(data-p) ")";font-size:.82em;font-weight:430;overflow-wrap:anywhere}
+/* in a story: a number at the link, the addresses in a list under it */
+.layer{counter-reset:ref}.layer a[data-p]{counter-increment:ref;text-decoration:none}
+.layer a[data-p]::after{content:"[" counter(ref) "]";margin-left:.15em;font-size:.72em;vertical-align:.35em;line-height:0}
+.refs{display:flex;flex-wrap:wrap;gap:0 1.6em;margin:.5em 0 0;padding:0;list-style:none;font-size:7.4pt;line-height:1.45;counter-reset:n}
+.refs li{counter-increment:n;overflow-wrap:anywhere}.refs li::before{content:"[" counter(n) "] "}
 a{text-decoration-thickness:.6pt}
 p{margin-bottom:.55em;max-width:none}
 .layer h2,.top h2,.record h2{font-size:16pt;line-height:1.1;margin:0 0 .3em;max-width:none;break-after:avoid}
 .st{margin:0;font-size:8.6pt;break-after:avoid}
-.front .layer,.front .top{border-top:3pt solid var(--c);padding:2.2mm 0 3.4mm;break-inside:avoid}
+.front .layer,.front .top{border-top:3pt solid var(--c);padding:1.8mm 0 2.8mm;break-inside:avoid}
 .front .top{--c:#0d2a33}
 .g{grid-template-columns:1.55fr 1fr;gap:0 9mm}
 td,th{padding:.25em 0;border-top-width:.7pt;vertical-align:middle}.n{font-size:17pt}
 .cond{font-size:8.4pt;margin-top:.5em}
 .contact{margin-top:.8em}
-.text,.text p,.text ul{max-width:none}
+.text,.text p,.text ul{max-width:none}.text{font-size:9.2pt;margin:0}
 .text h2{font-size:13pt;margin:.8em 0 .25em}
 .wide{margin:.8em 0 1em;overflow:visible;break-inside:avoid}.wide th,.wide td{padding:.3em 1em .3em 0}
 .story .layer{border-top:3pt solid var(--c);padding-top:3mm}.story .top{margin-top:2mm}

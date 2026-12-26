@@ -8,9 +8,10 @@
 <div class="text">
 {{ .Content }}
 </div>
+{{ partial "refs.html" (slice .Content nil "") }}
 </main>
 <footer class="top">{{ partial "edge.html" 12 }}
-<p class="more"><a href="/#l{{ $k }}">Back to all six stories</a></p>
+<p class="more"><a href="/">Back to all six stories</a></p>
 {{ partial "end.html" . }}
 </footer>
 </body>

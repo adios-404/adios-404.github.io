@@ -1,4 +1,4 @@
-<div class="wide" tabindex="0" role="group" aria-label="Table, scrolls sideways on small screens"><table>
+<div class="wide" tabindex="0" role="group" aria-label="{{ with index .THead 0 }}{{ (index . 0).Text | plainify }}{{ end }}. Scrolls sideways on small screens"><table>
 <thead>{{ range .THead }}<tr>{{ range . }}{{ if .Text }}<th scope="col">{{ .Text }}</th>{{ else }}<td></td>{{ end }}{{ end }}</tr>{{ end }}</thead>
 <tbody>{{ range .TBody }}<tr>{{ range $i, $c := . }}{{ if $i }}<td{{ if lt (strings.RuneCount (plainify $c.Text)) 16 }} class="w"{{ end }}>{{ $c.Text }}</td>{{ else }}<th scope="row">{{ $c.Text }}</th>{{ end }}{{ end }}</tr>
 {{ end }}</tbody></table></div>

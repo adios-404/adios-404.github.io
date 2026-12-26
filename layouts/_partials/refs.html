@@ -1,0 +1,5 @@
+{{- /* On paper a link becomes a small number, and this list at the end of its story says where it leads. In: text, "more" link, note. */ -}}
+{{- $a := findRE `data-p="[^"]+"` (index . 0) -}}
+{{- with index . 1 }}{{ $a = $a | append (printf `data-p="adityamerchant.dev/%s"` (index . 1)) }}{{ end -}}
+{{- $a = $a | append (findRE `data-p="[^"]+"` (index . 2)) -}}
+<ol class="refs">{{ range $a }}<li>{{ strings.TrimSuffix `"` (strings.TrimPrefix `data-p="` .) | safeHTML }}</li>{{ end }}</ol>
