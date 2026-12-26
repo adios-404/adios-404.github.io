@@ -1,0 +1,17 @@
+{{ define "main" }}
+{{ $k := .Params.layer }}{{ $l := index hugo.Data.layers (sub $k 1) }}
+<body class="story l{{ $k }}">
+<header class="sky">{{ partial "nav.html" . }}</header>
+<main class="layer">{{ partial "edge.html" (add $k 5) }}
+<p class="st">{{ $l.label }}</p>
+<h1>{{ .Title }}</h1>
+<div class="text">
+{{ .Content }}
+</div>
+</main>
+<footer class="top">{{ partial "edge.html" 12 }}
+<p class="more"><a href="/#l{{ $k }}">Back to all six stories</a></p>
+{{ partial "end.html" . }}
+</footer>
+</body>
+{{ end }}
