@@ -25,7 +25,7 @@ The machines differ in speed, so compare within a row, not between rows. All tim
 
 ## Is the result the same?
 
-In the 30-header build, 842 compiled files are identical to the byte. 1,716 differ only in numbers the compiler adds to internal names. None differs without an explanation.
+In the 30-header build, 842 compiled files are identical to the byte. 1,716 differ only in numbers the compiler adds to internal names. None differs without an explanation ([results](https://github.com/adios-404/linux-prelude#result)).
 
 ## Repeat it
 

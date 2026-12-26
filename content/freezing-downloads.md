@@ -19,7 +19,7 @@ Data travels in small packets, and a lost packet has to be sent again. gVisor fi
 
 Aditya wrote [a simulator](https://github.com/adios-404/netstack-rack-repro) that runs gVisor’s real code. It loses part of a 2.8 MB download on purpose. Only the rule changes.
 
-| Simulator, 3 ms round trip, eight downloads each | Time |
+| In the simulator: 3 ms round trip, eight downloads each | Time |
 |---|---|
 | gVisor, rule on | 3.54–6.03 s |
 | gVisor, rule off | 0.52–0.55 s |
@@ -27,7 +27,7 @@ Aditya wrote [a simulator](https://github.com/adios-404/netstack-rack-repro) tha
 
 A separate test ran Pangolin’s real client on an emulated network ([results](https://github.com/fosrl/newt/pull/476)).
 
-| Pangolin’s client, 30 ms round trip | Rule on | Rule off |
+| With Pangolin’s client: 30 ms round trip | Rule on | Rule off |
 |---|---|---|
 | 2.8 MB, a burst of loss | 4 of 5 stuck at 120 s | 0.9–1.0 s |
 | 20 MB, 100 Mbit/s, 1000-packet buffer, no other loss | 6.4–44.8 s | 2.5–2.7 s |

@@ -25,7 +25,7 @@
   url: https://github.com/zsh-users/zsh-syntax-highlighting/pull/1003
 - project: wireguard-go
   what: "The freezing download again, in the code Pangolin’s client is built on: 4 of 5 stuck at 120 s → 0.94–0.99 s"
-  condition: emulated network that loses a burst of data
+  condition: the Pangolin test repeated with this change; the figure before it is the same one
   url: https://github.com/WireGuard/wireguard-go/pull/155
 - project: winget
   what: tmux for Windows in the package installer that comes with Windows

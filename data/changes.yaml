@@ -125,7 +125,7 @@
   project: pasta
   what: "Containers notice when the computer’s DNS server changes"
   kind: mailing-list
-  proof: "https://passt.top/passt/log/?h=2026_12_04.a39d958&qt=author&q=Merchant"
+  proof: "https://passt.top/passt/commit/?id=f6d66985479641283059841b71966f84b5188890"
   landed: "2026-11-30"
   state: released
   release: {name: "2026_12_04", date: "2026-12-04", url: "https://passt.top/passt/log/?h=2026_12_04.a39d958&qt=author&q=Merchant", credit_url: "https://github.com/podman-container-tools/podman/issues/29130#issuecomment-7427475067"}
@@ -133,13 +133,13 @@
   project: pasta
   what: "The same for virtual machines, and a removed DNS server is forgotten"
   kind: mailing-list
-  proof: "https://passt.top/passt/log/?h=2026_12_04.a39d958&qt=author&q=Merchant"
+  proof: "https://passt.top/passt/commit/?id=0ae06bb610806d3f7567da5c8115076b14b82ef5"
   landed: "2026-12-04"
   state: released
   release: {name: "2026_12_04", date: "2026-12-04", url: "https://passt.top/passt/log/?h=2026_12_04.a39d958&qt=author&q=Merchant", credit_url: "https://github.com/podman-container-tools/podman/issues/29130#issuecomment-7427475067"}
 - id: newt-476
   project: newt
-  what: "Downloads no longer freeze after data gets lost on the way"
+  what: "Turns off a rule that could freeze downloads after a burst of lost data"
   kind: pull-request
   proof: "https://github.com/fosrl/newt/pull/476"
   landed: "2026-11-12"
@@ -191,7 +191,7 @@
   release: {name: "v3.7.15", date: "2026-11-21", url: "https://github.com/keploy/keploy/releases/tag/v3.7.15"}
 - id: rclone-10357
   project: rclone
-  what: "With `--delete-during` or `--delete-before`, a sync that hits errors no longer deletes files"
+  what: "With `--delete-during` or `--delete-before`, a sync stops deleting files once it has hit an error"
   kind: pull-request
   proof: "https://github.com/rclone/rclone/pull/10357"
   landed: "2026-12-11"
