@@ -1,0 +1,12 @@
+{{ define "main" }}
+<body class="front">
+<main class="cut">
+<div class="sky">
+{{ partial "nav.html" . }}
+<h1>Page not found</h1>
+<p class="who">This page does not exist, or it has moved. <a href="/">Go to the first page</a>.</p>
+</div>
+<div class="layers" aria-hidden="true">{{ range seq 6 }}<div class="b l{{ . }}">{{ partial "edge.html" (sub . 1) }}</div>{{ end }}</div>
+</main>
+</body>
+{{ end }}
