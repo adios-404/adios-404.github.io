@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ $title := .Title }}{{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end -}}
+{{ $about := or .Description hugo.Data.site.who -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $about }}">
+{{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ $about }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ printf "share/%s.png" (or .Params.share "home") | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ or .Params.shareAlt "Aditya Merchant, above six coloured layers, one for each piece of work" }}">
+<meta name="twitter:card" content="summary_large_image">
+{{ end }}<meta name="theme-color" content="#c7e6ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16394a" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/NationalPark.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+{{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+</head>
+{{ block "main" . }}{{ end }}
+</html>

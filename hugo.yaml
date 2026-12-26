@@ -1,0 +1,16 @@
+baseURL: https://adityamerchant.dev/
+title: Aditya Merchant
+locale: en
+disableHugoGeneratorInject: true
+disableKinds: [taxonomy, term, rss]
+enableRobotsTXT: true
+minify: {minifyOutput: true}
+markup:
+  goldmark:
+    # Text is typed exactly as it should appear, and may hold a <span class="w"> around a number and its unit.
+    extensions: {typographer: {disable: true}}
+    renderer: {unsafe: true}
+  highlight: {codeFences: false}
+params:
+  github: https://github.com/adios-404
+  linkedin: https://www.linkedin.com/in/adios404
