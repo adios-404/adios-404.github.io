@@ -1,0 +1,30 @@
+{{ define "change" }}{{/* one change: what, proof, where it is */}}
+<li id="{{ .id }}"><a href="{{ .proof }}" data-p="{{ partial "short.html" .proof }}">{{ .what | markdownify }}</a>{{ if eq .state "released" }}, in <a href="{{ .release.url }}">{{ .release.name }}</a>{{ with .release.credit_url }} (<a href="{{ . }}">{{ if in . "/issues/" }}named by its maintainer{{ else }}named in the release notes{{ end }}</a>){{ end }}{{ else if eq .state "live" }}, live{{ else if .mixed }}, not released yet{{ end }}{{ with .note }}. {{ . }}{{ end }}</li>{{ end }}
+{{ define "group" }}<div class="all">
+{{ $mixed := .mixed }}{{ range $p := .keys }}{{ with index hugo.Data.projects $p }}<section class="p" id="{{ $p }}"><h3><a href="{{ .url }}">{{ .name }}</a></h3><p>{{ .what }}</p>
+<ul>{{ range where hugo.Data.changes "project" $p }}{{ template "change" merge . (dict "mixed" $mixed) }}{{ end }}</ul></section>
+{{ end }}{{ end }}</div>{{ end }}
+{{ define "main" }}
+{{ $n := partialCached "counts.html" . }}
+{{ $out := $n.releasedList }}{{ $waiting := slice }}
+{{ range where hugo.Data.changes "state" "live" }}{{ $out = $out | append .project }}{{ end }}
+{{ $out = uniq $out }}
+{{ range hugo.Data.changes }}{{ if not (in $out .project) }}{{ $waiting = $waiting | append .project }}{{ end }}{{ end }}
+<body class="work">
+<header class="sky">{{ partial "nav.html" . }}</header>
+<main class="record">
+<h1>All {{ $n.changes }} changes</h1>
+<p class="who">In {{ $n.projects }} projects, counted on {{ hugo.Data.site.as_of | time.Format "2 Jan 2006" }}. Accepted means that the people who run a project checked the change and made it part of the project.</p>
+<p>GitHub shows fewer: curl, tmux and zsh add changes themselves and close the request, and pasta takes changes by email.</p>
+<h2>In a release, or live</h2>
+{{ template "group" dict "keys" $out "mixed" true }}
+<h2>Accepted, not released yet</h2>
+{{ template "group" dict "keys" (uniq $waiting) }}
+<h2 id="in-review">Not accepted yet</h2>
+<p>These are waiting for a decision and are not counted above.</p>
+<ul class="open">{{ range index hugo.Data "in-review" }}<li><strong>{{ .project }}</strong>: <a href="{{ .url }}" data-p="{{ partial "short.html" .url }}">{{ .what | markdownify }}</a> ({{ .condition }})</li>
+{{ end }}</ul>
+{{ partial "end.html" . }}
+</main>
+</body>
+{{ end }}
