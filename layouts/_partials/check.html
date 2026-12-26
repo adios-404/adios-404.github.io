@@ -1,0 +1,13 @@
+{{- /* Stops the build when the record has a mistake in it. */ -}}
+{{- $ids := slice -}}
+{{- range $i, $c := hugo.Data.changes -}}
+  {{- $n := or $c.id (printf "number %d" (add $i 1)) -}}
+  {{- range slice "id" "project" "what" "kind" "proof" "landed" "state" -}}
+    {{- if not (index $c .) }}{{ errorf "changes.yaml, %s: %q is missing" $n . }}{{ end -}}
+  {{- end -}}
+  {{- if not (index hugo.Data.projects $c.project) }}{{ errorf "changes.yaml, %s: project %q is not in projects.yaml" $n $c.project }}{{ end -}}
+  {{- if not (in (slice "released" "live" "merged") $c.state) }}{{ errorf "changes.yaml, %s: state is %q, not released, live or merged" $n $c.state }}{{ end -}}
+  {{- if ne (eq $c.state "released") (isset $c "release") }}{{ errorf "changes.yaml, %s: state released and a release go together" $n }}{{ end -}}
+  {{- if in $ids $c.id }}{{ errorf "changes.yaml: %s is there twice" $n }}{{ end -}}
+  {{- $ids = $ids | append $c.id -}}
+{{- end -}}

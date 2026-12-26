@@ -1,0 +1,20 @@
+# key: name, what it is (for someone who has never heard of it), url
+tailscale: {name: Tailscale, what: connects your own devices privately, url: "https://github.com/tailscale/tailscale"}
+gvisor: {name: gVisor, what: runs programs in isolation, url: "https://github.com/gvisor/gvisor"}
+nats: {name: NATS, what: message server, url: "https://github.com/nats-io/nats-server"}
+shellcheck: {name: ShellCheck, what: finds mistakes in scripts, url: "https://github.com/koalaman/shellcheck"}
+curl: {name: curl, what: moves data over the network, url: "https://github.com/curl/curl"}
+gvisor-tap-vsock: {name: gvisor-tap-vsock, what: Podman’s network for virtual machines, url: "https://github.com/containers/gvisor-tap-vsock"}
+pasta: {name: pasta, what: Podman’s network for containers without root, url: "https://passt.top/passt/about/"}
+newt: {name: newt, what: Pangolin’s tunnel client, url: "https://github.com/fosrl/newt"}
+pangolin-docs: {name: Pangolin docs, what: the manual for Pangolin, url: "https://github.com/fosrl/docs"}
+envoy-gateway: {name: Envoy Gateway, what: traffic gateway for Kubernetes, url: "https://github.com/envoyproxy/gateway"}
+keploy: {name: Keploy, what: records API calls and turns them into tests, url: "https://github.com/keploy/keploy"}
+rclone: {name: rclone, what: syncs files to cloud storage, url: "https://github.com/rclone/rclone"}
+kitty: {name: kitty, what: terminal, url: "https://github.com/kovidgoyal/kitty"}
+tmux: {name: tmux, what: several terminals in one window, url: "https://github.com/tmux/tmux"}
+bbr-draft: {name: IETF BBR draft, what: the written rules for BBR, url: "https://github.com/ietf-wg-ccwg/draft-ietf-ccwg-bbr"}
+zsh: {name: zsh, what: shell, url: "https://github.com/zsh-users/zsh"}
+zsh-completions: {name: zsh-completions, what: tab completions for zsh, url: "https://github.com/zsh-users/zsh-completions"}
+zsh-syntax-highlighting: {name: zsh-syntax-highlighting, what: colours commands as you type them, url: "https://github.com/zsh-users/zsh-syntax-highlighting"}
+ohmyzsh-docker: {name: Oh My Zsh images, what: ready-made containers for every zsh version, url: "https://github.com/ohmyzsh/docker"}

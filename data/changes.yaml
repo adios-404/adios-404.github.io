@@ -1,0 +1,286 @@
+# One entry per accepted change. Templates count these; nobody types a total. Dates in UTC, as GitHub gives them.
+# state: released (needs a release) | live (in use without releases, such as a manual) | merged (accepted, not released yet)
+- id: tailscale-949adb0f
+  project: tailscale
+  what: "A setting that stops Tailscale SSH and `tailscale serve` freezing after data gets lost"
+  kind: applied-commit
+  proof: "https://github.com/tailscale/tailscale/commit/949adb0f6c6fe05b47f778a56a2ba96351cf1ce1"
+  landed: "2026-10-29"
+  state: released
+  release: {name: "v1.104.5", date: "2026-11-03", url: "https://github.com/tailscale/tailscale/releases/tag/v1.104.5"}
+- id: gvisor-16787
+  project: gvisor
+  what: "Closing a connection no longer waits for its whole time limit, 5002 → 0.04 ms"
+  kind: pull-request
+  proof: "https://github.com/gvisor/gvisor/pull/16787"
+  landed: "2026-11-26"
+  landed_by: rexren-gif
+  state: released
+  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+- id: gvisor-77908db3
+  project: gvisor
+  what: "Connections no longer slow down over data that only looked lost (co-author)"
+  kind: co-author
+  proof: "https://github.com/gvisor/gvisor/commit/77908db33f4f1af20d5b1c88e8805e3811b1ded5"
+  landed: "2026-11-02"
+  landed_by: tamird
+  state: released
+  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+- id: gvisor-18267
+  project: gvisor
+  what: "One container can no longer change the network settings of another"
+  kind: pull-request
+  proof: "https://github.com/gvisor/gvisor/pull/18267"
+  landed: "2026-12-23"
+  landed_by: ayushr2
+  state: released
+  release: {name: "release-20261224.0", date: "2026-12-24", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261224.0"}
+- id: gvisor-18272
+  project: gvisor
+  what: "Podman’s container starter, crun 1.31, can now start containers inside gVisor that failed before"
+  kind: pull-request
+  proof: "https://github.com/gvisor/gvisor/pull/18272"
+  landed: "2026-12-23"
+  landed_by: ayushr2
+  state: released
+  release: {name: "release-20261224.0", date: "2026-12-24", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261224.0"}
+- id: gvisor-17099
+  project: gvisor
+  what: "Two network tests no longer hang or time out at random"
+  kind: pull-request
+  proof: "https://github.com/gvisor/gvisor/pull/17099"
+  landed: "2026-11-09"
+  state: released
+  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+- id: gvisor-16788
+  project: gvisor
+  what: "A test of address lookups on a local network no longer fails at random"
+  kind: pull-request
+  proof: "https://github.com/gvisor/gvisor/pull/16788"
+  landed: "2026-11-28"
+  landed_by: rexren-gif
+  state: released
+  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+- id: gvisor-18166
+  project: gvisor
+  what: "New tests make sure that a task that is only waiting is not reported as stuck"
+  kind: pull-request
+  proof: "https://github.com/gvisor/gvisor/pull/18166"
+  landed: "2026-12-07"
+  landed_by: zkoopmans
+  state: released
+  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+- id: nats-8870
+  project: nats
+  what: "Stored messages load faster; with a `Nats-Msg-Id` header, 2.22ms → 1.21ms"
+  kind: pull-request
+  proof: "https://github.com/nats-io/nats-server/pull/8870"
+  landed: "2026-11-10"
+  landed_by: neilalexander
+  state: released
+  release: {name: "v2.15.3", date: "2026-11-11", url: "https://github.com/nats-io/nats-server/releases/tag/v2.15.3", credit_url: "https://github.com/nats-io/nats-server/releases/tag/v2.15.3"}
+- id: shellcheck-3641
+  project: shellcheck
+  what: "Commands nested inside commands no longer slow it to a crawl; 20 levels deep takes 0.01 s"
+  kind: pull-request
+  proof: "https://github.com/koalaman/shellcheck/pull/3641"
+  landed: "2026-11-28"
+  landed_by: koalaman
+  state: released
+  release: {name: "v0.12.0", date: "2026-12-03", url: "https://github.com/koalaman/shellcheck/releases/tag/v0.12.0"}
+- id: shellcheck-3642
+  project: shellcheck
+  what: "Some comments are no longer mistaken for the line that names the script’s language"
+  kind: pull-request
+  proof: "https://github.com/koalaman/shellcheck/pull/3642"
+  landed: "2026-11-27"
+  landed_by: koalaman
+  state: released
+  release: {name: "v0.12.0", date: "2026-12-03", url: "https://github.com/koalaman/shellcheck/releases/tag/v0.12.0"}
+- id: curl-2d3588ad
+  project: curl
+  what: "The manual now says that `CURLOPT_FRESH_CONNECT` only affects the first request"
+  kind: applied-commit
+  proof: "https://github.com/curl/curl/commit/2d3588ad21d99ae193b19598d9f555c20082e0fd"
+  landed: "2026-12-03"
+  state: released
+  release: {name: "8.24.0", date: "2026-12-09", url: "https://github.com/curl/curl/blob/curl-8_24_0/RELEASE-NOTES", credit_url: "https://github.com/curl/curl/blob/curl-8_24_0/RELEASE-NOTES"}
+- id: gvisor-tap-vsock-767
+  project: gvisor-tap-vsock
+  what: "Faster networking on Windows: 206-282 → 628-794 Mbit/s on Windows Server 2025"
+  kind: pull-request
+  proof: "https://github.com/containers/gvisor-tap-vsock/pull/767"
+  landed: "2026-11-06"
+  state: released
+  release: {name: "v0.9.1", date: "2026-11-27", url: "https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.9.1", credit_url: "https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.9.1"}
+- id: gvisor-tap-vsock-763
+  project: gvisor-tap-vsock
+  what: "Websites are still found after the computer’s DNS server changes, such as when a VPN disconnects"
+  kind: pull-request
+  proof: "https://github.com/containers/gvisor-tap-vsock/pull/763"
+  landed: "2026-11-03"
+  state: released
+  release: {name: "v0.9.1", date: "2026-11-27", url: "https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.9.1", credit_url: "https://github.com/containers/gvisor-tap-vsock/releases/tag/v0.9.1"}
+- id: pasta-dns
+  project: pasta
+  what: "Containers notice when the computer’s DNS server changes"
+  kind: mailing-list
+  proof: "https://passt.top/passt/log/?h=2026_12_04.a39d958&qt=author&q=Merchant"
+  landed: "2026-11-30"
+  state: released
+  release: {name: "2026_12_04", date: "2026-12-04", url: "https://passt.top/passt/log/?h=2026_12_04.a39d958&qt=author&q=Merchant", credit_url: "https://github.com/podman-container-tools/podman/issues/29130#issuecomment-7427475067"}
+- id: pasta-dns-passt
+  project: pasta
+  what: "The same for virtual machines, and a removed DNS server is forgotten"
+  kind: mailing-list
+  proof: "https://passt.top/passt/log/?h=2026_12_04.a39d958&qt=author&q=Merchant"
+  landed: "2026-12-04"
+  state: released
+  release: {name: "2026_12_04", date: "2026-12-04", url: "https://passt.top/passt/log/?h=2026_12_04.a39d958&qt=author&q=Merchant", credit_url: "https://github.com/podman-container-tools/podman/issues/29130#issuecomment-7427475067"}
+- id: newt-476
+  project: newt
+  what: "Downloads no longer freeze after data gets lost on the way"
+  kind: pull-request
+  proof: "https://github.com/fosrl/newt/pull/476"
+  landed: "2026-11-12"
+  landed_by: oschwartz10612
+  state: released
+  release: {name: "1.20.1", date: "2026-11-19", url: "https://github.com/fosrl/newt/releases/tag/1.20.1", credit_url: "https://github.com/fosrl/newt/releases/tag/1.20.1"}
+- id: pangolin-docs-152
+  project: pangolin-docs
+  what: "The manual explains the new setting"
+  kind: pull-request
+  proof: "https://github.com/fosrl/docs/pull/152"
+  landed: "2026-11-21"
+  landed_by: oschwartz10612
+  state: live
+- id: envoy-gateway-10591
+  project: envoy-gateway
+  what: "Its tests run without a network; 8 cases failed before, now all 839 pass"
+  kind: pull-request
+  proof: "https://github.com/envoyproxy/gateway/pull/10591"
+  landed: "2026-11-19"
+  landed_by: zirain
+  state: released
+  release: {name: "v1.10.1", date: "2026-12-10", url: "https://github.com/envoyproxy/gateway/releases/tag/v1.10.1"}
+- id: envoy-gateway-11067
+  project: envoy-gateway
+  what: "The bot that sorts old issues no longer skips the same 272 on every run"
+  kind: pull-request
+  proof: "https://github.com/envoyproxy/gateway/pull/11067"
+  landed: "2026-12-23"
+  landed_by: kkk777-7
+  state: live
+- id: keploy-5204
+  project: keploy
+  what: "A test that failed whenever it ran a second time now passes"
+  kind: pull-request
+  proof: "https://github.com/keploy/keploy/pull/5204"
+  landed: "2026-11-21"
+  landed_by: slayerjain
+  state: released
+  release: {name: "v3.7.15", date: "2026-11-21", url: "https://github.com/keploy/keploy/releases/tag/v3.7.15", credit_url: "https://github.com/keploy/keploy/releases/tag/v3.7.15"}
+- id: keploy-d8b8ee55
+  project: keploy
+  what: "On macOS, closing a connection no longer loses its last data (co-author)"
+  kind: co-author
+  proof: "https://github.com/keploy/keploy/commit/d8b8ee55d579aaf0c97abf7438d8881cab4c2a60"
+  landed: "2026-11-15"
+  landed_by: slayerjain
+  state: released
+  release: {name: "v3.7.15", date: "2026-11-21", url: "https://github.com/keploy/keploy/releases/tag/v3.7.15"}
+- id: rclone-10357
+  project: rclone
+  what: "With `--delete-during` or `--delete-before`, a sync that hits errors no longer deletes files"
+  kind: pull-request
+  proof: "https://github.com/rclone/rclone/pull/10357"
+  landed: "2026-12-11"
+  landed_by: ncw
+  state: merged
+- id: kitty-11004
+  project: kitty
+  what: "`clone-in-kitty` no longer freezes when a folder in PATH has a space in its name"
+  kind: pull-request
+  proof: "https://github.com/kovidgoyal/kitty/pull/11004"
+  landed: "2026-12-04"
+  landed_by: kovidgoyal
+  state: merged
+- id: tmux-f90b211d
+  project: tmux
+  what: "Numbers are printed in a way that also works on Windows"
+  kind: applied-commit
+  proof: "https://github.com/tmux/tmux/commit/f90b211d10ab623e81daf61af39eda9073ff7e08"
+  landed: "2026-12-09"
+  landed_by: nicm
+  state: merged
+- id: tmux-6abcd203
+  project: tmux
+  what: "Windows can use its own rule for what counts as a full file path"
+  kind: applied-commit
+  proof: "https://github.com/tmux/tmux/commit/6abcd203f8a2479de97edb31dfd13befbcb0fbb0"
+  landed: "2026-12-10"
+  landed_by: nicm
+  state: merged
+- id: tmux-bfe215b5
+  project: tmux
+  what: "Names are cleaned of slashes, which Windows does not accept"
+  kind: applied-commit
+  proof: "https://github.com/tmux/tmux/commit/bfe215b592cc11d917055e868457a1daa2a492ab"
+  landed: "2026-12-12"
+  landed_by: nicm
+  state: merged
+- id: bbr-draft-131
+  project: bbr-draft
+  what: "The values needed to undo a slowdown are saved once, so that a later loss no longer overwrites them"
+  kind: pull-request
+  proof: "https://github.com/ietf-wg-ccwg/draft-ietf-ccwg-bbr/pull/131"
+  landed: "2026-12-07"
+  landed_by: nealcardwell
+  state: merged
+- id: bbr-draft-133
+  project: bbr-draft
+  what: "The count of extra acknowledged data starts from zero after a pause"
+  kind: pull-request
+  proof: "https://github.com/ietf-wg-ccwg/draft-ietf-ccwg-bbr/pull/133"
+  landed: "2026-11-23"
+  landed_by: nealcardwell
+  state: merged
+- id: bbr-draft-135
+  project: bbr-draft
+  what: "The worked examples now describe what the instructions really do"
+  kind: pull-request
+  proof: "https://github.com/ietf-wg-ccwg/draft-ietf-ccwg-bbr/pull/135"
+  landed: "2026-11-19"
+  landed_by: ianswett
+  state: merged
+- id: zsh-19118de9
+  project: zsh
+  what: "Tab completion works again for `dladm show-bridge`"
+  kind: applied-commit
+  proof: "https://github.com/zsh-users/zsh/commit/19118de92ece2ccf432361f238f13558be7d309e"
+  landed: "2026-12-03"
+  state: merged
+- id: zsh-completions-1301
+  project: zsh-completions
+  what: "Tab after `cmake --build build --` now completes the build tool’s own options"
+  kind: pull-request
+  proof: "https://github.com/zsh-users/zsh-completions/pull/1301"
+  landed: "2026-11-30"
+  landed_by: syohex
+  state: merged
+- id: zsh-syntax-highlighting-1006
+  project: zsh-syntax-highlighting
+  what: "Test files start with three lines of licence instead of 28 or 29"
+  kind: pull-request
+  proof: "https://github.com/zsh-users/zsh-syntax-highlighting/pull/1006"
+  landed: "2026-12-12"
+  state: merged
+  note: Approved by a maintainer, then added by Aditya, who can add changes there himself
+- id: ohmyzsh-docker-41
+  project: ohmyzsh-docker
+  what: "`trap` and `kill` know their signal names again in Zsh 5.5 and older"
+  kind: pull-request
+  proof: "https://github.com/ohmyzsh/docker/pull/41"
+  landed: "2026-12-24"
+  landed_by: carlosala
+  state: live

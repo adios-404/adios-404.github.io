@@ -1,0 +1,6 @@
+{{- $released := slice -}}{{- $projects := slice -}}
+{{- range hugo.Data.changes -}}
+  {{- $projects = $projects | append .project -}}
+  {{- if eq .state "released" }}{{ $released = $released | append .project }}{{ end -}}
+{{- end -}}
+{{- return dict "changes" (len hugo.Data.changes) "projects" (len (uniq $projects)) "released" (len (uniq $released)) "releasedList" (uniq $released) -}}
