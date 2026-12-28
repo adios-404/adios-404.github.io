@@ -69,8 +69,7 @@ svg{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(12p
 figure{margin:0}
 figcaption{text-wrap:pretty;margin-top:.7em;font-size:.88em;line-height:1.4}
 img{width:100%;height:auto;display:block;border-radius:8px;outline:1px solid #ffffff40;outline-offset:-1px}
-.shot,.wide{overflow-x:auto}
-@media(max-width:759px){.shot{margin-inline:calc(-1*var(--pad));padding-inline:var(--pad)}.shot img{width:620px;max-width:none}}
+.wide{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 td,th{padding:.42em 0;text-align:left;font-weight:430;vertical-align:baseline;border-top:2px solid color-mix(in srgb,currentColor 30%,transparent);line-height:1.25}
 caption{text-align:left;font-size:.9em;line-height:1.35;padding-bottom:.7em;text-wrap:pretty}
@@ -126,7 +125,7 @@ pre{font:inherit;margin:1.2em 0;padding:.9em 1.1em;border:2px solid color-mix(in
 body,.layer,.top,.sky{background:none;color:#000}
 body{font-size:9.6pt;line-height:1.42}
 svg,.layers,.story .top .more,.story nav a:last-child{display:none}
-figure{max-width:62mm}.shot{overflow:visible;margin:0;padding:0}.shot img{width:100%;max-width:100%;border-radius:0}figcaption{font-size:8.4pt}
+figure{max-width:62mm}img{border-radius:0}figcaption{font-size:8.4pt}
 .cut{min-height:0;display:block}
 .sky,.layer,.top,.record{padding:0}
 .sky nav{gap:0 1.6em;font-size:8.6pt}.sky nav a{padding:0;text-decoration:none}
