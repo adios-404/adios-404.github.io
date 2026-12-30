@@ -154,6 +154,14 @@
   landed: "2026-11-21"
   landed_by: oschwartz10612
   state: live
+- id: pangolin-docs-176
+  project: pangolin-docs
+  what: "The manual says when that setting is worth trying"
+  kind: pull-request
+  proof: "https://github.com/fosrl/docs/pull/176"
+  landed: "2026-12-28"
+  landed_by: oschwartz10612
+  state: live
 - id: envoy-gateway-10591
   project: envoy-gateway
   what: "Its tests run without a network; 8 cases failed before, now all 839 pass"
@@ -169,6 +177,14 @@
   kind: pull-request
   proof: "https://github.com/envoyproxy/gateway/pull/11067"
   landed: "2026-12-23"
+  landed_by: kkk777-7
+  state: live
+- id: envoy-gateway-11113
+  project: envoy-gateway
+  what: "A short outage of a download server no longer makes its tests fail"
+  kind: pull-request
+  proof: "https://github.com/envoyproxy/gateway/pull/11113"
+  landed: "2026-12-28"
   landed_by: kkk777-7
   state: live
 - id: keploy-5204
@@ -189,6 +205,33 @@
   landed_by: slayerjain
   state: released
   release: {name: "v3.7.15", date: "2026-11-21", url: "https://github.com/keploy/keploy/releases/tag/v3.7.15"}
+- id: linux-aa91f06b
+  project: linux
+  what: "Linux’s memory profiler now names the part of the Ceph storage code that asked for memory, instead of a shared helper"
+  kind: applied-commit
+  proof: "https://github.com/torvalds/linux/commit/aa91f06bfa6723ea09ea9ebdfa0de59f21c6b24b"
+  landed: "2026-12-30"
+  landed_by: torvalds
+  state: merged
+  note: Taken into the main version by Linus Torvalds, out with Linux version 7.5
+- id: tmux-917bae26
+  project: tmux
+  what: "Cleared lines no longer come back when a pane is resized"
+  kind: applied-commit
+  proof: "https://github.com/tmux/tmux/commit/917bae26e4291957a4265f1aebdbd38194b9d9da"
+  landed: "2026-12-30"
+  landed_by: nicm
+  state: merged
+  note: Credited in the list of changes for tmux 3.9
+- id: build-extra-792
+  project: git-for-windows
+  what: "Git Bash opens faster, 208 → 136 ms on Windows 11 (Arm64)"
+  kind: pull-request
+  proof: "https://github.com/git-for-windows/build-extra/pull/792"
+  landed: "2026-12-30"
+  landed_by: dscho
+  state: merged
+  note: In the notes for the next release
 - id: rclone-10357
   project: rclone
   what: "With `--delete-during` or `--delete-before`, a sync stops deleting files once it has hit an error"
@@ -276,6 +319,14 @@
   landed: "2026-12-12"
   state: merged
   note: Approved by a maintainer, then added by Aditya, who can add changes there himself
+- id: scoop-versions-3229
+  project: scoop
+  what: "tmux for Windows can be installed with Scoop"
+  kind: pull-request
+  proof: "https://github.com/ScoopInstaller/Versions/pull/3229"
+  landed: "2026-12-26"
+  landed_by: niheaven
+  state: live
 - id: ohmyzsh-docker-41
   project: ohmyzsh-docker
   what: "`trap` and `kill` know their signal names again in Zsh 5.5 and older"

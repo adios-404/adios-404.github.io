@@ -15,7 +15,7 @@
 <main class="record">
 <h1>{{ $n.changes }} accepted changes</h1>
 <p class="who">In {{ $n.projects }} projects, counted on {{ hugo.Data.site.as_of | time.Format "2 Jan 2006" }}. Accepted means that the people who run a project checked the change and made it part of the project.</p>
-<p>GitHub shows fewer: curl, tmux and zsh add changes themselves and close the request, and pasta takes changes by email.</p>
+<p>GitHub shows fewer: curl, tmux and zsh add changes themselves and close the request, and Linux and pasta take changes by email.</p>
 <h2>In a release, or live</h2>
 {{ template "group" dict "keys" $out "mixed" true }}
 <h2>Accepted, not released yet</h2>

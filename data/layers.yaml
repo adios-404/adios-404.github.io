@@ -9,6 +9,8 @@
     tmux runs several command lines side by side in one window. On Windows it is now a single program, `tmux.exe`, with no need for WSL or Cygwin.
 
     It began as [a proposal to tmux](https://github.com/tmux/tmux/pull/5993). tmux’s creator then set up [an official project for it](https://github.com/tmux/tmux-windows), and Aditya maintains it. [Preview versions](https://github.com/tmux/tmux-windows/releases) are out.
+
+    tmux itself has accepted four of his changes. The newest, which stops cleared lines from coming back after a resize, is [credited in the changes for tmux 3.9](https://github.com/tmux/tmux/blob/3.9-rc/CHANGES#L170-L171).
   picture: "One window on Windows: Command Prompt on the left, PowerShell above Bash on the right."
 
 - title: Teaching ShellCheck to read zsh
@@ -79,6 +81,8 @@
     Building Linux means turning thousands of source files into one system, and the compiler reads the same shared files again and again. [linux-prelude](https://github.com/adios-404/linux-prelude) lets it read them once.
 
     This is Aditya’s own experiment. Linux has not adopted it.
+
+    A small change of his is already in the official Linux source and comes out with Linux version 7.5: the memory profiler now shows [which part of the Ceph storage code asked for memory](https://github.com/torvalds/linux/commit/aa91f06bfa6723ea09ea9ebdfa0de59f21c6b24b).
   more: [All three measurements, kernel-builds]
   measured: A clean default x86-64 build with Clang, the middle time of three
   rows:

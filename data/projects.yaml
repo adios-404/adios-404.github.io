@@ -10,6 +10,9 @@ newt: {name: newt, what: Pangolin’s tunnel client, url: "https://github.com/fo
 pangolin-docs: {name: Pangolin docs, what: the manual for Pangolin, url: "https://github.com/fosrl/docs"}
 envoy-gateway: {name: Envoy Gateway, what: traffic gateway for Kubernetes, url: "https://github.com/envoyproxy/gateway"}
 keploy: {name: Keploy, what: records API calls and turns them into tests, url: "https://github.com/keploy/keploy"}
+linux: {name: Linux kernel, what: the core of the operating system, url: "https://github.com/torvalds/linux"}
+git-for-windows: {name: Git for Windows, what: Git with its own command line for Windows, url: "https://github.com/git-for-windows/git"}
+scoop: {name: Scoop, what: installs programs on Windows from the command line, url: "https://github.com/ScoopInstaller/Versions"}
 rclone: {name: rclone, what: syncs files to cloud storage, url: "https://github.com/rclone/rclone"}
 kitty: {name: kitty, what: terminal, url: "https://github.com/kovidgoyal/kitty"}
 tmux: {name: tmux, what: several terminals in one window, url: "https://github.com/tmux/tmux"}
