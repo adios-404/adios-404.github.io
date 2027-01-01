@@ -4,8 +4,8 @@
   condition: a proposal; simulated, 1% of the data lost
   url: https://github.com/gvisor/gvisor/issues/17679
 - project: ShellCheck
-  what: "Support for zsh: ShellCheck gave up on 440 of 1,474 zsh files, now on none"
-  condition: a working version, sent in small steps
+  what: "Support for zsh: read as bash, 440 of 1,474 zsh files made ShellCheck give up; with this version, none"
+  condition: a working version, not submitted
   url: https://github.com/koalaman/shellcheck/issues/809#issuecomment-7192246980
 - project: curl
   what: "`--split` downloads one file over several connections: 6.8 → 35.0 Mbit/s"
@@ -27,7 +27,3 @@
   what: "The freezing download again, in the code Pangolin’s client is built on: 4 of 5 stuck at 120 s → 0.94–0.99 s"
   condition: the Pangolin test repeated with this change; the figure before it is the same one
   url: https://github.com/WireGuard/wireguard-go/pull/155
-- project: winget
-  what: tmux for Windows in the package installer that comes with Windows
-  condition: waiting for Microsoft’s review
-  url: https://github.com/microsoft/winget-pkgs/pull/503399

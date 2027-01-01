@@ -1,9 +1,9 @@
 ---
-title: Downloads that froze for minutes now finish
+title: Downloads that froze now finish
 description: How freezing downloads in Pangolin and Tailscale were reproduced, measured and stopped, what the fix costs and what is still open.
 layer: 4
 share: freezing-downloads
-shareAlt: Downloads that froze for minutes now finish. Pangolin and Tailscale, released.
+shareAlt: Downloads that froze now finish. Pangolin and Tailscale, released.
 ---
 ## What people saw
 

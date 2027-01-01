@@ -2,21 +2,22 @@
 # state: released (needs a release) | live (in use without releases, such as a manual) | merged (accepted, not released yet)
 - id: tailscale-949adb0f
   project: tailscale
-  what: "A setting that stops Tailscale SSH and `tailscale serve` freezing after data gets lost"
+  what: "A setting to turn off a rule that could freeze Tailscale SSH and `tailscale serve` after data gets lost"
   kind: applied-commit
   proof: "https://github.com/tailscale/tailscale/commit/949adb0f6c6fe05b47f778a56a2ba96351cf1ce1"
   landed: "2026-10-29"
   state: released
   release: {name: "v1.104.5", date: "2026-11-03", url: "https://github.com/tailscale/tailscale/releases/tag/v1.104.5"}
+  note: The next day, James Tucker of Tailscale turned the rule off by default, in the same release
 - id: gvisor-16787
   project: gvisor
-  what: "Closing a connection no longer waits for its whole time limit, 5002 → 0.04 ms"
+  what: "Closing a connection with a time limit no longer keeps waiting once delivery is confirmed, 5002 → 0.04 ms"
   kind: pull-request
   proof: "https://github.com/gvisor/gvisor/pull/16787"
   landed: "2026-11-26"
   landed_by: rexren-gif
   state: released
-  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+  release: {name: "release-20261130.0", date: "2026-12-02", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0"}
 - id: gvisor-77908db3
   project: gvisor
   what: "Connections no longer slow down over data that only looked lost (co-author)"
@@ -25,7 +26,7 @@
   landed: "2026-11-02"
   landed_by: tamird
   state: released
-  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+  release: {name: "release-20261116.0", date: "2026-11-17", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261116.0"}
 - id: gvisor-18267
   project: gvisor
   what: "One container can no longer change the network settings of another"
@@ -51,7 +52,7 @@
   proof: "https://github.com/gvisor/gvisor/pull/17099"
   landed: "2026-11-09"
   state: released
-  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+  release: {name: "release-20261109.0", date: "2026-11-11", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261109.0"}
 - id: gvisor-16788
   project: gvisor
   what: "A test of address lookups on a local network no longer fails at random"
@@ -60,7 +61,7 @@
   landed: "2026-11-28"
   landed_by: rexren-gif
   state: released
-  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+  release: {name: "release-20261130.0", date: "2026-12-02", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261130.0"}
 - id: gvisor-18166
   project: gvisor
   what: "New tests make sure that a task that is only waiting is not reported as stuck"
@@ -69,10 +70,10 @@
   landed: "2026-12-07"
   landed_by: zkoopmans
   state: released
-  release: {name: "release-20261207.4", date: "2026-12-12", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.4"}
+  release: {name: "release-20261207.0", date: "2026-12-08", url: "https://github.com/gvisor/gvisor/releases/tag/release-20261207.0"}
 - id: nats-8870
   project: nats
-  what: "Stored messages load faster; with a `Nats-Msg-Id` header, 2.22ms → 1.21ms"
+  what: "Stored messages with headers load faster; with `Nats-Msg-Id`, 2.22ms → 1.21ms"
   kind: pull-request
   proof: "https://github.com/nats-io/nats-server/pull/8870"
   landed: "2026-11-10"
@@ -204,7 +205,7 @@
   landed: "2026-11-15"
   landed_by: slayerjain
   state: released
-  release: {name: "v3.7.15", date: "2026-11-21", url: "https://github.com/keploy/keploy/releases/tag/v3.7.15"}
+  release: {name: "v3.7.8", date: "2026-11-17", url: "https://github.com/keploy/keploy/releases/tag/v3.7.8"}
 - id: linux-aa91f06b
   project: linux
   what: "Linux’s memory profiler now names the part of the Ceph storage code that asked for memory, instead of a shared helper"
@@ -266,7 +267,7 @@
   state: merged
 - id: tmux-bfe215b5
   project: tmux
-  what: "Names are cleaned of slashes, which Windows does not accept"
+  what: "Backslashes in names are no longer doubled"
   kind: applied-commit
   proof: "https://github.com/tmux/tmux/commit/bfe215b592cc11d917055e868457a1daa2a492ab"
   landed: "2026-12-12"

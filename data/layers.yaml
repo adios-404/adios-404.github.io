@@ -1,6 +1,6 @@
 # The six layers of the home page, from the window you type in down to Linux. Text is Markdown.
 # name, state: the small line on the first screen. label: the line above the heading further down.
-- title: tmux now runs on Windows
+- title: tmux, natively on Windows
   name: tmux for Windows
   state: preview, maintained by Aditya
   label: Maintainer
@@ -15,24 +15,24 @@
 
 - title: Teaching ShellCheck to read zsh
   name: ShellCheck
-  state: in review
-  label: In review
+  state: working version, not submitted
+  label: Working version
   text: |
     ShellCheck finds mistakes in scripts before they run. It can’t read zsh, the default shell on a Mac. Support for it is [the project’s most-upvoted request](https://github.com/koalaman/shellcheck/issues/809), open since 2016.
 
-    Aditya’s version read all 1,474 test files to the end. It is being reviewed [in small steps](https://github.com/koalaman/shellcheck/pulls/adios-404).
+    Aditya’s version read all 1,474 test files to the end. He has offered it to the project; it is neither submitted nor under review.
   rows:
     - [zsh files tested, "1,474"]
-    - ["Files it gave up on, before the change", "440"]
+    - ["Files it gave up on, read as bash", "440"]
     - ["Files it gave up on, with the change", "0"]
   note: "[Test results](https://github.com/koalaman/shellcheck/issues/809#issuecomment-7192246980)."
 
-- title: A fix for backups wiped by a missing drive
+- title: A fix for backups wiped by an unreadable folder
   name: rclone
   state: accepted, not released yet
   label: Accepted, not released yet
   text: |
-    rclone copies files to the cloud or to another disk, often as a backup. If a folder couldn’t be read, say because its drive was gone, two of its settings treated the files as deleted and removed them from the backup too.
+    rclone copies files to the cloud or to another disk, often as a backup. If a folder couldn’t be read, two of its settings treated the files as deleted and removed them from the backup too.
 
     With [the fix](https://github.com/rclone/rclone/pull/10357), a folder that can’t be read is left alone, and deleting stops after the first error. It applies to `--delete-during` and `--delete-before`.
   rows:
@@ -40,7 +40,7 @@
     - ["Its backup, before the fix", deleted]
     - ["Its backup, with the fix", kept]
 
-- title: Downloads that froze for minutes now finish
+- title: Downloads that froze now finish
   name: Pangolin and Tailscale
   state: released
   label: Released
